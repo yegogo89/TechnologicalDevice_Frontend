@@ -1,6 +1,6 @@
 import { useState } from "react";
-import ModalRegistro from "./ModalRegistro";
-import ModalInicioSesion from "./ModalInicioSesion";
+import ModalRegistro from "./FormModalRegistro";
+import ModalInicioSesion from "./FormModalInicioSesion";
 import ForgotPasswordModal from "./ModalForgotPassword";
 import { Button } from "react-bootstrap";
 
