@@ -1,19 +1,71 @@
 import { useState } from 'react';
 import Form from 'react-bootstrap/Form';
-import { useUser } from '../../../pages/context/userContext'; // imporrta el contexto 
+import { useUser } from '../../../pages/context/userContext'; // importa el contexto 
 import { useNavigate } from 'react-router-dom';
+import axios from "axios";
 
-const ModalInicioSesion = ({ closeModal, openRegister, openForgotPassword }) => {
-  const {login} = useUser() ; //funcion login del contexto
+
+const ModalInicioSesion = ({ closeModal, openRegister, openForgotPassword, setUsuario }) => {
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState(" ") ;
-  const [password, setPassword] = useState(" ") ;
+  const [correoElectronico, setCorreoElectronico] = useState(" ") ;
+  const [password, setPassword] = useState("") ;
   const [loading, setLoading ] = useState(false);
   const [error, setError] = useState(null);
   
+
+  const handleLogin = async (e) => {
+       e.preventDefault(); // evita que la pagina se recargue
+        setLoading(true);// 
+        setError("");
+
+         if(!correoElectronico.trim() || !correoElectronico.includes("@"))
+        {return setError("el Correo Electronico es obligatorio y debe ser valido");}
+
+         if(!password.trim() || password.length < 7){
+        setError("el password  es obligatorio y debe conteneer al menos 7 caracteres"); } 
+
+     try { 
+         const response = await axios.post(
+        "http://localhost:8080/api/usuarios/login", 
+        {
+        correoElectronico: correoElectronico.trim(), 
+        password: password
+        } 
+       );
+
+      localStorage.setItem("usuario", JSON.stringify(response.data)); // guarda el usuario en el localStorage
+      setUsuario(response.data); // actualiza el estado del usuario
+      console.log("Usuario logueado:", response.data);
+
+      console.log(response.data);
+      alert("inicio de sesion exitoso");
+      closeModal(true);
+       }
+      catch(error) {
+        console.error(error.response?.data || error.message || "Error al iniciar sesión");  
+
+        const status = error.response?.status;
+
+        switch (status) {
+          case 401:
+            setError(error.response.data?.message || "contraseña incorrecta");
+            alert("contraseña incorrecta");
+            break;
+          case 404:
+            setError(error.response.data?.message || "usuario no encontrado");
+            alert("usuario no encontrado");
+            break;
+        
+          default:
+            setError("Error servidor");
+            alert("Error servidor");
+        }
+      }
+  }
+
   //funcion login
-  const handleLogin = () => {
+  /**const handleLogin = () => {
     setLoading(true);
     setError(null);
     
@@ -21,7 +73,7 @@ const ModalInicioSesion = ({ closeModal, openRegister, openForgotPassword }) => 
       let userDate;
 
       //aqui se decide el rol segun el email 
-      if (email === "admin@admin.com") {
+      if (correoElectronico === "admin@admin.com") {
         userDate = {name: "Administrador", role: "admin"};        
       } else {
         userDate = {name: "Cliente", role: "Cliente"}
@@ -43,7 +95,7 @@ const ModalInicioSesion = ({ closeModal, openRegister, openForgotPassword }) => 
     }finally{
       setLoading(false);
     }
-  };
+  };*//*logica real de login */
 
   return (
     <>
@@ -77,12 +129,11 @@ const ModalInicioSesion = ({ closeModal, openRegister, openForgotPassword }) => 
               {error && <div className='alert alert-danger'>{error}</div>}
               <Form className="mx-auto w-75 d-grid gap-3">
                 <input
-                  type="email"
-                  className="form-control form-control-sm"
-                  required
-                  placeholder="Correo"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  type="text"
+                  placeholder="Correo Electrónico"
+                  className="form-control-sm mb-2 w-60 pe-4 "
+                  value={correoElectronico}
+                  onChange={(e) => setCorreoElectronico(e.target.value)}
                   />
                 <input
                   type="password"
@@ -90,6 +141,7 @@ const ModalInicioSesion = ({ closeModal, openRegister, openForgotPassword }) => 
                   placeholder="Contraseña"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  required
                   />
               </Form>
             </div>
@@ -140,7 +192,7 @@ const ModalInicioSesion = ({ closeModal, openRegister, openForgotPassword }) => 
                       disabled={loading}
                       >
                       <i className="bi bi-box-arrow-in-right me-2"></i> 
-                      {loading ? "cargando...." : "Iniciar"}
+                      {loading ? "cargando...." : "Iniciar sesión"}
                     </button>
                   </div>
                 </div>

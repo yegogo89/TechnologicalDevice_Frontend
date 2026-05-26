@@ -4,6 +4,8 @@ import Body from './components/componentsBody/Body';
 import Compras from './pages/cliente/Compras';
 import Envios from './pages/cliente/Envios';
 import Pagos from './pages/cliente/Pagos';
+import Productos from './pages/cliente/Productos';
+import Inicio from './components/componentHeader/headerMenuClientes/Inicio.jsx';
 
 function App() {
   return (
@@ -14,10 +16,13 @@ function App() {
           
         <Routes>
             <Route element = {<MainLayout/>}>
-              <Route path="/" element={<Body />} />                       
+              <Route path="/" element={<Body/>} />                 
               <Route path="/compras" element={<Compras />} />                       
               <Route path="/envios" element={<Envios />} />                       
-              <Route path="/pagos" element={<Pagos />} />                       
+              <Route path="/pagos" element={<Pagos />} />
+              <Route path="/productos" element={<Productos />} />
+
+              <Route path="/login" element={<body showLogin={false} /> } />            
             </Route>             
         </Routes>
       </div>  

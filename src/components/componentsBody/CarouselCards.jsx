@@ -72,12 +72,6 @@ const CarouselCards = ({ products }) => {
       maxScroll
   );
   animatedScroll(container, targe, 2600)
-
-    // scroll nomal cambiado por el animatedScroll
-    // container.scrollTo({
-    //   left: Math.min(container.scrollLeft + scrollByVisible(), maxScroll),
-    //   behavior: "smooth",
-    // });
   };
 
   const handlePrev = () => {
@@ -87,11 +81,7 @@ const CarouselCards = ({ products }) => {
     const targe = Math.max(container.scrollLeft - scrollByVisible(),
     0
         );
-    // scroll oriignal para el cambio entre cards
-    // container.scrollTo({
-    //   left: Math.max(container.scrollLeft - scrollByVisible(), 0),
-    //   behavior: "smooth",
-    // });
+  
     animatedScroll(container, targe, 2600);
   };
 

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const Inicio = () => {
   return (
     <li className="nav-item  me-lg-3 mb-0 mb-lg-0">
-      <Link to="/" className="nav-link text-white d-flex align-items-center">
+      <Link to="/" className="nav-link text-white d-flex align-items-center"> 
         <span
           className="d-inline-block"
           style={{
@@ -21,7 +21,7 @@ const Inicio = () => {
         >
           <i className="bi bi-house-door me-1"></i>
           Inicio
-          <span
+          <span 
             className="line"
             style={{
               position: "absolute",
@@ -36,6 +36,7 @@ const Inicio = () => {
         </span>
       </Link>
     </li>
+
   );
 };
 export default Inicio;
